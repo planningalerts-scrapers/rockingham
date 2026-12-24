@@ -150,9 +150,21 @@ class Scraper
     nil
   end
 
+  # On morph.io set the environment variable MORPH_AUSTRALIAN_PROXY to
+  # http://morph:password@au.proxy.oaf.org.au:8888 replacing password with
+  # the real password (URL-encoded if it has special characters).
+  def use_australian_proxy(agent)
+    puts "Using Australian proxy..."
+    agent.agent.set_proxy(ENV.fetch("MORPH_AUSTRALIAN_PROXY"))
+  rescue URI::Error, ArgumentError
+    # The original message includes the password, and morph.io logs are public
+    raise ArgumentError, "MORPH_AUSTRALIAN_PROXY is not a valid proxy url", cause: nil
+  end
+
   def run
     agent = Mechanize.new
     agent.verify_mode = OpenSSL::SSL::VERIFY_NONE
+    use_australian_proxy(agent) if ENV["MORPH_AUSTRALIAN_PROXY"]
 
     page = throttle_block do
       puts "Getting listing page"
