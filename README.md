@@ -15,6 +15,8 @@ Add any issues to https://github.com/planningalerts-scrapers/issues/issues
 
     bundle exec ruby scraper.rb
 
+Set `MORPH_AUSTRALIAN_PROXY` to the url for an Australian proxy when running on morph.io
+
 ### Expected output
 
     Getting listing page
